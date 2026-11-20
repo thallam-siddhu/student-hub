@@ -1,0 +1,855 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="StudentHub AP - Find useful official Andhra Pradesh student services, examination results, admissions, scholarships, certificates, bus passes, jobs and learning resources.">
+
+  <meta name="keywords" content="StudentHub AP, Andhra Pradesh students, AP scholarships, AP EAPCET, AP results, AP admissions, student services">
+
+  <meta name="author" content="StudentHub AP">
+
+  <title>StudentHub AP | Student Services Portal</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <div class="brand-logo">S</div>
+
+        <div class="brand-text">
+          <h2>StudentHub <span>AP</span></h2>
+          <p>STUDENT SERVICES PORTAL</p>
+        </div>
+      </div>
+
+      <div class="sidebar-label">MENU</div>
+
+      <nav class="sidebar-nav">
+
+        <a href="#home" class="nav-link active" data-section="home">
+          <span>⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#services" class="nav-link" data-section="exam">
+          <span>▤</span>
+          <span>Exams & Results</span>
+        </a>
+
+        <a href="#services" class="nav-link" data-section="admissions">
+          <span>🎓</span>
+          <span>Admissions</span>
+        </a>
+
+        <a href="#services" class="nav-link" data-section="scholarships">
+          <span>₹</span>
+          <span>Scholarships</span>
+        </a>
+
+        <a href="#services" class="nav-link" data-section="certificates">
+          <span>▧</span>
+          <span>Certificates</span>
+        </a>
+
+        <a href="#services" class="nav-link" data-section="buspass">
+          <span>▣</span>
+          <span>Bus Pass</span>
+        </a>
+
+        <a href="#services" class="nav-link" data-section="careers">
+          <span>◈</span>
+          <span>Jobs & Internships</span>
+        </a>
+
+        <a href="#services" class="nav-link" data-section="learning">
+          <span>▥</span>
+          <span>Learning Resources</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-label">PERSONAL</div>
+
+      <nav class="sidebar-nav">
+
+        <a href="#saved" class="nav-link" data-section="saved">
+          <span>♡</span>
+          <span>Saved Services</span>
+        </a>
+
+        <a href="#help" class="nav-link" data-section="help">
+          <span>?</span>
+          <span>Help Centre</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <div class="help-icon">✦</div>
+          <h3>StudentHub AP</h3>
+          <p>Your student services, all in one place.</p>
+          <button type="button" data-action="help">
+            Get Help <span>↗</span>
+          </button>
+        </div>
+
+        <p class="sidebar-footer">
+          © <span id="currentYear">2026</span> StudentHub AP
+        </p>
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="home">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+
+        <div class="topbar-left">
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+
+          <div class="breadcrumb">
+            <span>StudentHub AP</span>
+            <span class="breadcrumb-separator">/</span>
+            <strong id="currentPage">Dashboard</strong>
+          </div>
+
+        </div>
+
+        <div class="topbar-right">
+
+          <div class="search-box">
+            <span>⌕</span>
+            <input
+              type="search"
+              id="siteSearch"
+              placeholder="Search student services..."
+              autocomplete="off"
+              aria-label="Search student services"
+            >
+            <kbd>/</kbd>
+          </div>
+
+          <button
+            type="button"
+            class="icon-button"
+            id="notificationsButton"
+            aria-label="View reminders"
+            title="Reminders"
+          >
+            ♧
+          </button>
+
+          <button
+            type="button"
+            class="profile-button"
+            id="profileButton"
+            aria-label="Guest profile"
+            title="Guest profile"
+          >
+            G
+          </button>
+
+        </div>
+
+      </header>
+
+
+      <!-- PAGE CONTENT -->
+      <div class="page-content">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-row">
+
+          <div class="welcome-text">
+            <p class="section-eyebrow">YOUR STUDENT DASHBOARD</p>
+
+            <h1>
+              Welcome to <span>StudentHub AP</span>
+            </h1>
+
+            <p>
+              Everything students need, organized in one place.
+              Discover official services, education updates and useful resources.
+            </p>
+
+            <div class="welcome-actions">
+
+              <a href="#services" class="primary-button" id="viewAllServices">
+                Explore Services <span>→</span>
+              </a>
+
+              <button
+                type="button"
+                class="secondary-button"
+                id="setReminder"
+              >
+                + Set a Reminder
+              </button>
+
+            </div>
+          </div>
+
+          <div class="welcome-date" id="todayDate">
+            <span class="date-icon">◷</span>
+            <div>
+              <small>TODAY</small>
+              <strong id="dateValue">20 Nov 2026</strong>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- HERO CARD -->
+        <section class="hero-card">
+
+          <div class="hero-content">
+
+            <span class="hero-tag">
+              ✦ YOUR DIGITAL STUDENT COMPANION
+            </span>
+
+            <h2>
+              Your education journey,
+              <span>made easier.</span>
+            </h2>
+
+            <p>
+              Access examination portals, scholarships, admissions,
+              student documents, career opportunities and more.
+            </p>
+
+            <a href="#services" class="hero-button" id="heroExplore">
+              Explore Student Services <span>↗</span>
+            </a>
+
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-circle circle-one"></div>
+            <div class="hero-circle circle-two"></div>
+
+            <div class="hero-book">
+              <span>✦</span>
+              <strong>AP</strong>
+              <small>STUDENTS</small>
+            </div>
+
+            <div class="floating-card floating-card-one">
+              <span>🎓</span>
+              <small>Education</small>
+            </div>
+
+            <div class="floating-card floating-card-two">
+              <span>📚</span>
+              <small>Learning</small>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- QUICK ACCESS -->
+        <section class="services-section">
+
+          <div class="section-heading">
+            <div>
+              <p class="section-eyebrow">QUICK ACCESS</p>
+              <h2>Student Services</h2>
+              <p>Find the service you are looking for.</p>
+            </div>
+
+            <button
+              type="button"
+              class="text-button"
+              id="saveService"
+            >
+              ♡ Save a Service
+            </button>
+          </div>
+
+
+          <div class="service-grid" id="services">
+
+            <!-- EXAMS -->
+            <article class="service-card" data-category="exams">
+
+              <div class="service-card-top">
+                <div class="service-icon exam-icon">▤</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>Exams & Entrance Tests</h3>
+
+              <p>
+                EAPCET, ECET, ICET, LAWCET and other AP entrance examinations.
+              </p>
+
+              <button type="button" data-action="exam">
+                Explore Exams <span>→</span>
+              </button>
+
+            </article>
+
+
+            <!-- RESULTS -->
+            <article class="service-card" data-category="results">
+
+              <div class="service-card-top">
+                <div class="service-icon result-icon">▣</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>Examination Results</h3>
+
+              <p>
+                Find official SSC, Intermediate and entrance examination results.
+              </p>
+
+              <button type="button" data-action="results">
+                Check Results <span>→</span>
+              </button>
+
+            </article>
+
+
+            <!-- ADMISSIONS -->
+            <article class="service-card" data-category="admissions">
+
+              <div class="service-card-top">
+                <div class="service-icon admission-icon">🎓</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>College Admissions</h3>
+
+              <p>
+                Explore college admissions, counselling and course information.
+              </p>
+
+              <button type="button" data-action="admissions">
+                Explore Admissions <span>→</span>
+              </button>
+
+            </article>
+
+
+            <!-- SCHOLARSHIPS -->
+            <article class="service-card" data-category="scholarships">
+
+              <div class="service-card-top">
+                <div class="service-icon scholarship-icon">₹</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>Scholarships</h3>
+
+              <p>
+                Find AP government and national scholarship opportunities.
+              </p>
+
+              <button type="button" data-action="scholarships">
+                Find Scholarships <span>→</span>
+              </button>
+
+            </article>
+
+
+            <!-- CERTIFICATES -->
+            <article class="service-card" data-category="certificates">
+
+              <div class="service-card-top">
+                <div class="service-icon certificate-icon">▧</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>Certificates & Documents</h3>
+
+              <p>
+                Access digital certificates, MeeSeva and student document services.
+              </p>
+
+              <button type="button" data-action="certificates">
+                View Services <span>→</span>
+              </button>
+
+            </article>
+
+
+            <!-- BUS PASS -->
+            <article class="service-card" data-category="buspass">
+
+              <div class="service-card-top">
+                <div class="service-icon bus-icon">▣</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>Student Bus Pass</h3>
+
+              <p>
+                Access the APSRTC student bus pass application portal.
+              </p>
+
+              <button type="button" data-action="buspass">
+                Apply / Check <span>→</span>
+              </button>
+
+            </article>
+
+
+            <!-- CAREERS -->
+            <article class="service-card" data-category="careers">
+
+              <div class="service-card-top">
+                <div class="service-icon career-icon">◈</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>Jobs & Internships</h3>
+
+              <p>
+                Discover government jobs, internships and apprenticeship opportunities.
+              </p>
+
+              <button type="button" data-action="careers">
+                Explore Careers <span>→</span>
+              </button>
+
+            </article>
+
+
+            <!-- NOTIFICATIONS -->
+            <article class="service-card" data-category="notifications">
+
+              <div class="service-card-top">
+                <div class="service-icon notification-icon">♧</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>Notifications</h3>
+
+              <p>
+                Check recruitment announcements and examination notifications.
+              </p>
+
+              <button type="button" data-action="notifications">
+                View Notifications <span>→</span>
+              </button>
+
+            </article>
+
+
+            <!-- LEARNING -->
+            <article class="service-card" data-category="learning">
+
+              <div class="service-card-top">
+                <div class="service-icon learning-icon">▥</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>Online Learning</h3>
+
+              <p>
+                Improve your skills with online courses and learning platforms.
+              </p>
+
+              <button type="button" data-action="learning">
+                Start Learning <span>→</span>
+              </button>
+
+            </article>
+
+
+            <!-- STUDENT TOOLS -->
+            <article class="service-card" data-category="studenttools">
+
+              <div class="service-card-top">
+                <div class="service-icon tools-icon">⚙</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>Student Digital Tools</h3>
+
+              <p>
+                Find DigiLocker, APAAR, Academic Bank of Credits and more.
+              </p>
+
+              <button type="button" data-action="studenttools">
+                Explore Tools <span>→</span>
+              </button>
+
+            </article>
+
+
+            <!-- GOVERNMENT UPDATES -->
+            <article class="service-card" data-category="updates">
+
+              <div class="service-card-top">
+                <div class="service-icon government-icon">⌂</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>AP Government Services</h3>
+
+              <p>
+                Find official Andhra Pradesh government departments and services.
+              </p>
+
+              <button type="button" data-action="updates">
+                Explore Government <span>→</span>
+              </button>
+
+            </article>
+
+
+            <!-- HELP -->
+            <article class="service-card" data-category="help">
+
+              <div class="service-card-top">
+                <div class="service-icon help-service-icon">?</div>
+                <span class="service-arrow">↗</span>
+              </div>
+
+              <h3>Student Help Centre</h3>
+
+              <p>
+                Learn how to use StudentHub AP and find the right official portal.
+              </p>
+
+              <button type="button" data-action="help">
+                Get Help <span>→</span>
+              </button>
+
+            </article>
+
+          </div>
+
+          <div class="empty-search" id="emptySearch" hidden>
+            <div>⌕</div>
+            <h3>No services found</h3>
+            <p>Try another keyword to find student services.</p>
+          </div>
+
+        </section>
+
+
+        <!-- POPULAR PORTALS -->
+        <section class="portal-section">
+
+          <div class="section-heading">
+            <div>
+              <p class="section-eyebrow">POPULAR DESTINATIONS</p>
+              <h2>Important Student Portals</h2>
+              <p>Quick links to commonly used official websites.</p>
+            </div>
+          </div>
+
+          <div class="portal-grid">
+
+            <a
+              class="portal-card"
+              href="https://jnanabhumi.ap.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="portal-icon">🎓</div>
+              <div>
+                <h3>JnanaBhumi</h3>
+                <p>AP student services</p>
+              </div>
+              <span>↗</span>
+            </a>
+
+            <a
+              class="portal-card"
+              href="https://scholarships.gov.in/Students"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="portal-icon">₹</div>
+              <div>
+                <h3>National Scholarship Portal</h3>
+                <p>Central scholarships</p>
+              </div>
+              <span>↗</span>
+            </a>
+
+            <a
+              class="portal-card"
+              href="https://www.digilocker.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="portal-icon">▧</div>
+              <div>
+                <h3>DigiLocker</h3>
+                <p>Digital documents</p>
+              </div>
+              <span>↗</span>
+            </a>
+
+            <a
+              class="portal-card"
+              href="https://apsche.ap.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="portal-icon">▤</div>
+              <div>
+                <h3>APSCHE</h3>
+                <p>Higher education</p>
+              </div>
+              <span>↗</span>
+            </a>
+
+          </div>
+
+        </section>
+
+
+        <!-- INFORMATION PANELS -->
+        <section class="dashboard-panels">
+
+          <div class="updates-panel">
+
+            <div class="panel-heading">
+              <div>
+                <p class="section-eyebrow">STAY INFORMED</p>
+                <h2>Student Updates</h2>
+              </div>
+
+              <span class="panel-heading-icon">✦</span>
+            </div>
+
+            <div class="update-item">
+              <div class="update-icon">!</div>
+
+              <div>
+                <h3>Check official notifications</h3>
+                <p>
+                  Visit the relevant examination or recruitment authority
+                  for the latest dates and announcements.
+                </p>
+              </div>
+            </div>
+
+            <div class="update-item">
+              <div class="update-icon">✓</div>
+
+              <div>
+                <h3>Keep your documents ready</h3>
+                <p>
+                  Check the required certificates and documents before
+                  submitting an application.
+                </p>
+              </div>
+            </div>
+
+            <div class="update-item">
+              <div class="update-icon">↗</div>
+
+              <div>
+                <h3>Use official websites</h3>
+                <p>
+                  Verify application details and payments on the official portal.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="quick-panel">
+
+            <div class="panel-heading">
+              <div>
+                <p class="section-eyebrow">YOUR PERSONAL SPACE</p>
+                <h2>Quick Actions</h2>
+              </div>
+
+              <span class="panel-heading-icon">⚡</span>
+            </div>
+
+            <button
+              type="button"
+              class="quick-action"
+              id="setReminder"
+            >
+              <span class="quick-action-icon">◷</span>
+              <span>
+                <strong>Set a Reminder</strong>
+                <small>Remember important dates</small>
+              </span>
+              <span class="quick-arrow">→</span>
+            </button>
+
+            <button
+              type="button"
+              class="quick-action"
+              data-action="saved"
+            >
+              <span class="quick-action-icon">♡</span>
+              <span>
+                <strong>Saved Services</strong>
+                <small>Access your bookmarked categories</small>
+              </span>
+              <span class="quick-arrow">→</span>
+            </button>
+
+            <button
+              type="button"
+              class="quick-action"
+              data-action="help"
+            >
+              <span class="quick-action-icon">?</span>
+              <span>
+                <strong>Help Centre</strong>
+                <small>Get help using the portal</small>
+              </span>
+              <span class="quick-arrow">→</span>
+            </button>
+
+          </div>
+
+        </section>
+
+
+        <!-- SAFETY NOTICE -->
+        <section class="safety-notice">
+
+          <div class="safety-icon">ⓘ</div>
+
+          <div>
+            <h3>Stay safe while using online services</h3>
+
+            <p>
+              StudentHub AP is an independent student-services directory.
+              Always verify information on official government and institution
+              websites. Never share your passwords, OTPs or banking details
+              with unofficial websites or people.
+            </p>
+          </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+
+          <div class="footer-brand">
+            <strong>StudentHub <span>AP</span></strong>
+            <p>Your student services, all in one place.</p>
+          </div>
+
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <button type="button" data-action="help">Help Centre</button>
+            <button type="button" data-action="updates">Government Portals</button>
+          </div>
+
+          <p class="footer-copyright">
+            © <span id="currentYear">2026</span> StudentHub AP. All rights reserved.
+          </p>
+
+        </footer>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- DIALOG / POPUP -->
+  <div
+    class="modal-backdrop"
+    id="modalBackdrop"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dialogTitle"
+  >
+
+    <div class="dialog">
+
+      <div class="dialog-header">
+
+        <div class="dialog-heading">
+          <span class="dialog-icon" id="dialogIcon">✦</span>
+
+          <div>
+            <p class="dialog-eyebrow" id="dialogEyebrow">
+              STUDENTHUB AP
+            </p>
+
+            <h2 id="dialogTitle">Student Services</h2>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="dialog-close"
+          id="dialogClose"
+          aria-label="Close dialog"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <p class="dialog-description" id="dialogDescription"></p>
+
+      <div class="dialog-body" id="dialogBody"></div>
+
+      <div class="dialog-footer">
+        <button
+          type="button"
+          class="dialog-primary"
+          id="dialogPrimary"
+        >
+          Done
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- TOAST MESSAGE -->
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+  <!-- APPLICATION SCRIPT -->
+  <script src="app.js"></script>
+
+</body>
+</html>
