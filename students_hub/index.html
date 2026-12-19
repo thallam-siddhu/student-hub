@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -160,16 +160,6 @@
 
           <button
             type="button"
-            class="icon-button"
-            id="themeToggle"
-            title="Toggle Light / Dark theme"
-            aria-label="Toggle color theme"
-          >
-            ☀
-          </button>
-
-          <button
-            type="button"
             class="icon-button notification-btn"
             id="notificationsButton"
             aria-label="View notifications and reminders"
@@ -179,15 +169,6 @@
             <span class="notif-badge" id="notifBadge" hidden>0</span>
           </button>
 
-          <button
-            type="button"
-            class="profile-button"
-            id="profileButton"
-            aria-label="Student Account"
-            title="Student Account"
-          >
-            G
-          </button>
         </div>
       </header>
 
@@ -213,8 +194,8 @@
                 <span aria-hidden="true">→</span>
               </a>
 
-              <button type="button" class="secondary-button" id="heroAccountBtn">
-                <span id="heroAccountLabel">Sign in to Student Profile</span>
+              <button type="button" class="secondary-button" id="heroPreferencesBtn">
+                <span>Education Preferences</span>
               </button>
             </div>
           </div>
@@ -584,8 +565,8 @@
             <button type="button" class="quick-action" id="openAccountAction">
               <span class="quick-action-icon" aria-hidden="true">👤</span>
               <span>
-                <strong>Student Profile & Preferences</strong>
-                <small>Save your name, course stage & browser settings</small>
+                <strong>Education Preferences</strong>
+                <small>Choose your course stage and customize this browser</small>
               </span>
               <span class="quick-arrow" aria-hidden="true">→</span>
             </button>
@@ -628,6 +609,25 @@
       </div>
     </main>
   </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#home" class="active" data-mobile-nav="home">
+      <span aria-hidden="true">⌂</span>
+      Home
+    </a>
+    <a href="#services" data-mobile-nav="services">
+      <span aria-hidden="true">▦</span>
+      Services
+    </a>
+    <a href="#notifications" data-mobile-nav="notifications">
+      <span aria-hidden="true">◎</span>
+      Alerts
+    </a>
+    <button type="button" id="mobileProfileButton" aria-label="Open education preferences">
+      <span aria-hidden="true">●</span>
+      Preferences
+    </button>
+  </nav>
 
   <!-- DIALOG -->
   <div
