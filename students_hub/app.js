@@ -498,63 +498,33 @@ function clearStudentAccount() {
 
 function syncAccountUI() {
   const account = getStudentAccount();
-  const profileBtn = $("#profileButton");
   const eyebrow = $("#welcomeEyebrow");
-  const heroBtnLabel = $("#heroAccountLabel");
 
-  if (account && account.name) {
-    const initials = account.name
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map(part => part[0].toUpperCase())
-      .join("");
-    profileBtn.textContent = initials || "S";
-    profileBtn.title = `${account.name} (${account.stageLabel || "Student"})`;
-    eyebrow.textContent = `Welcome back, ${account.name}`;
-    heroBtnLabel.textContent = `${account.name} • Edit Profile`;
-
+  if (account) {
     if (account.stage && account.stage !== "all" && activeLevel === "all") {
       applyStageFilter(account.stage);
     }
-  } else {
-    profileBtn.textContent = "G";
-    profileBtn.title = "Sign in to Student Profile";
-    eyebrow.textContent = currentLang === "te" ? "మీ విద్యార్థి డ్యాష్‌బోర్డ్" : "Your student dashboard";
-    heroBtnLabel.textContent =
-      currentLang === "te" ? "విద్యార్థి ప్రొఫైల్‌లోకి లాగిన్ అవ్వండి" : "Sign in to Student Profile";
   }
+
+  eyebrow.textContent = currentLang === "te"
+    ? "మీ విద్యార్థి డ్యాష్‌బోర్డ్"
+    : "Your student dashboard";
 }
 
 function openAccountDialog() {
   const existing = getStudentAccount();
   lastFocusedElement = document.activeElement;
 
-  dialogEyebrow.textContent = "Browser Account";
+  dialogEyebrow.textContent = "Browser Preferences";
   dialogIcon.textContent = "👤";
-  dialogTitle.textContent = existing ? "Your Student Profile" : "Sign in to StudentHub AP";
+  dialogTitle.textContent = "Education Preferences";
   dialogDescription.textContent =
-    "Your profile is saved directly in this browser so your stage filter, saved services, and reminders stay ready automatically.";
+    "Choose your education stage. These preferences are saved only in this browser.";
 
   clearDialogBody();
 
   const form = document.createElement("form");
   form.className = "reminder-form";
-
-  const nameLabel = document.createElement("label");
-  nameLabel.textContent = "Student Name *";
-  const nameInput = document.createElement("input");
-  nameInput.type = "text";
-  nameInput.required = true;
-  nameInput.placeholder = "Enter your name";
-  nameInput.value = existing?.name || "";
-
-  const collegeLabel = document.createElement("label");
-  collegeLabel.textContent = "College / School Name (Optional)";
-  const collegeInput = document.createElement("input");
-  collegeInput.type = "text";
-  collegeInput.placeholder = "Example: JNTUK / Govt Junior College";
-  collegeInput.value = existing?.college || "";
 
   const stageLabel = document.createElement("label");
   stageLabel.textContent = "Default Education Stage";
@@ -578,23 +548,21 @@ function openAccountDialog() {
   const submit = document.createElement("button");
   submit.type = "submit";
   submit.className = "dialog-primary";
-  submit.textContent = existing ? "Save Profile Changes" : "Sign In & Save in Browser";
+  submit.textContent = "Save Preferences";
 
-  form.append(nameLabel, nameInput, collegeLabel, collegeInput, stageLabel, stageSelect, submit);
+  form.append(stageLabel, stageSelect, submit);
 
   form.addEventListener("submit", event => {
     event.preventDefault();
     const selectedOption = stageSelect.options[stageSelect.selectedIndex];
     saveStudentAccount({
-      name: nameInput.value.trim(),
-      college: collegeInput.value.trim(),
       stage: stageSelect.value,
       stageLabel: selectedOption.textContent
     });
     activeLevel = stageSelect.value;
     applyStageFilter(activeLevel);
     syncAccountUI();
-    showToast(`Signed in as ${nameInput.value.trim()}`);
+    showToast("Education preferences saved.");
     closeDialog();
   });
 
@@ -604,22 +572,22 @@ function openAccountDialog() {
     const signOutBtn = document.createElement("button");
     signOutBtn.type = "button";
     signOutBtn.className = "saved-remove";
-    signOutBtn.textContent = "Sign Out & Clear Browser Profile";
+    signOutBtn.textContent = "Reset Browser Preferences";
     signOutBtn.addEventListener("click", () => {
       clearStudentAccount();
       activeLevel = "all";
       applyStageFilter("all");
       syncAccountUI();
-      showToast("Signed out of browser profile.");
+      showToast("Browser preferences reset.");
       closeDialog();
     });
     dialogBody.append(signOutBtn);
   }
 
-  addNote("Stored locally in your browser via localStorage. No passwords or Aadhaar numbers are collected.");
+  addNote("No account or registration is required. No personal identity is sent to the website.");
 
   backdrop.hidden = false;
-  nameInput.focus();
+  stageSelect.focus();
 }
 
 /* ================= DOCUMENT CHECKLISTS ================= */
@@ -1157,6 +1125,7 @@ $("#siteSearch").addEventListener("input", filterServices);
 function applyLanguage(lang) {
   currentLang = lang;
   localStorage.setItem("studenthub-lang", lang);
+  document.documentElement.setAttribute("data-lang", lang);
 
   const dict = i18n[lang] || i18n.en;
   $$("[data-i18n]").forEach(el => {
@@ -1173,17 +1142,6 @@ function applyLanguage(lang) {
 $("#langToggle").addEventListener("click", () => {
   applyLanguage(currentLang === "en" ? "te" : "en");
   showToast(currentLang === "te" ? "భాష తెలుగులోకి మార్చబడింది" : "Language switched to English");
-});
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("studenthub-theme", theme);
-  $("#themeToggle").textContent = theme === "dark" ? "☀" : "☾";
-}
-
-$("#themeToggle").addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  applyTheme(next);
 });
 
 /* ================= EVENT BINDINGS & INIT ================= */
@@ -1219,9 +1177,22 @@ document.addEventListener("keydown", event => {
 $("#setReminder").addEventListener("click", openReminderDialog);
 $("#notificationsButton").addEventListener("click", openNotificationsHubDialog);
 $("#openLiveFeedBtn").addEventListener("click", openNotificationsHubDialog);
-$("#profileButton").addEventListener("click", openAccountDialog);
-$("#heroAccountBtn").addEventListener("click", openAccountDialog);
+$("#heroPreferencesBtn").addEventListener("click", openAccountDialog);
 $("#openAccountAction").addEventListener("click", openAccountDialog);
+$("#mobileProfileButton").addEventListener("click", openAccountDialog);
+
+$$(".mobile-nav [data-mobile-nav]").forEach(link => {
+  link.addEventListener("click", () => {
+    $$(".mobile-nav [data-mobile-nav]").forEach(item => item.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+
+const mobileAlertsLink = $('.mobile-nav a[data-mobile-nav="notifications"]');
+mobileAlertsLink.addEventListener("click", event => {
+  event.preventDefault();
+  openNotificationsHubDialog();
+});
 
 const now = new Date();
 $("#dateValue").textContent = new Intl.DateTimeFormat("en-IN", {
@@ -1235,7 +1206,7 @@ $$(".current-year").forEach(el => {
 });
 
 // Initialize saved states
-applyTheme(localStorage.getItem("studenthub-theme") || "dark");
+document.documentElement.setAttribute("data-theme", "light");
 applyLanguage(currentLang);
 renderDashboardFeed();
 updateNotificationBadge();
